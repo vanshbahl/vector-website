@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+/*
+ * VECTOR Design System — Monolith
+ * 
+ * Material colors, motion tokens, typography, and atmospheric foundation.
+ * Every value here serves the creative direction: Engineered Silence + Presence.
+ */
+
+/* ─── Custom Theme ─── */
+@theme {
+  /* Material Colors — warm neutrals inspired by concrete, ceramic, paper */
+  --color-surface-primary: oklch(0.92 0.01 70);      /* warm concrete */
+  --color-surface-secondary: oklch(0.88 0.008 70);    /* recessed stone */
+  --color-surface-deep: oklch(0.15 0.015 260);        /* deep shadow */
+  --color-surface-void: oklch(0.08 0.02 260);         /* true depth */
+
+  --color-text-primary: oklch(0.15 0.015 260);        /* on light surfaces */
+  --color-text-secondary: oklch(0.55 0.01 70);        /* de-emphasized */
+  --color-text-inverse: oklch(0.92 0.01 70);          /* on dark surfaces */
+  --color-text-muted: oklch(0.7 0.008 70);            /* very subtle */
+
+  /* The single accent — oxidized copper. Interactive elements ONLY. */
+  --color-accent: oklch(0.62 0.14 45);
+  --color-accent-hover: oklch(0.67 0.15 45);
+
+  /* Material properties */
+  --color-material-shadow: oklch(0.15 0.015 260 / 0.12);
+  --color-material-highlight: oklch(0.95 0.005 70 / 0.6);
+  --color-noise-opacity: 0.025;
+
+  /* Light temperature — overridden by time-of-day system */
+  --color-light-warm: oklch(0.97 0.01 85);
+  --color-light-neutral: oklch(0.97 0.005 260);
+  --color-light-cool: oklch(0.96 0.015 250);
+
+  /* Motion — three registers */
+  /* Confident deceleration: fast attack, gentle settle */
+  --ease-default: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Physical spring: slight overshoot for press/release */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* Linear for scroll-driven (progress-mapped) */
+  --ease-linear: linear;
+
+  /* Duration tiers */
+  --duration-micro: 120ms;
+  --duration-fast: 200ms;
+  --duration-standard: 400ms;
+  --duration-slow: 600ms;
+  --duration-narrative: 800ms;
+  --duration-cinematic: 1200ms;
+
+  /* Typography */
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  /* Spacing multiplier */
+  --space-unit: 0.5rem;
+}
+
+/* ─── Base Reset & Foundation ─── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-primary);
+  overflow-x: hidden;
+}
+
+/* ─── Selection ─── */
+::selection {
+  background-color: oklch(0.62 0.14 45 / 0.2);
+  color: var(--color-text-primary);
+}
+
+/* ─── Reduced Motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ─── Noise Texture Layer ─── */
+/* Applied via a component — this defines the SVG filter */
+.noise-filter {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: var(--color-noise-opacity);
+  mix-blend-mode: multiply;
+}
+
+/* ─── Typography Utilities ─── */
+.type-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 0.88;
+}
+
+.type-descriptor {
+  font-family: var(--font-body);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  line-height: 1.4;
+}
+
+.type-body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: 0;
+}
+
+/* ─── Focus styles — copper border, clean ─── */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}

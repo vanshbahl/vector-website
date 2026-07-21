@@ -10,24 +10,21 @@
 /* ─── Custom Theme ─── */
 @theme {
   /* Material Colors — warm neutrals inspired by concrete, ceramic, paper */
-  --color-surface-primary: oklch(0.92 0.01 70);      /* warm concrete */
-  --color-surface-secondary: oklch(0.88 0.008 70);    /* recessed stone */
-  --color-surface-deep: oklch(0.15 0.015 260);        /* deep shadow */
-  --color-surface-void: oklch(0.08 0.02 260);         /* true depth */
+  /* Raw Titanium — the dark monolith */
+  --color-titanium-matte: oklch(0.12 0.005 260);
+  --color-titanium-shadow: oklch(0.08 0.005 260);
+  --color-titanium-highlight: oklch(0.95 0.005 260);
 
-  --color-text-primary: oklch(0.15 0.015 260);        /* on light surfaces */
-  --color-text-secondary: oklch(0.55 0.01 70);        /* de-emphasized */
-  --color-text-inverse: oklch(0.92 0.01 70);          /* on dark surfaces */
-  --color-text-muted: oklch(0.7 0.008 70);            /* very subtle */
+  /* The Destination — Pure White Void (5500K Daylight) */
+  --color-void-bright: oklch(0.98 0.01 240);
+  --color-void-text: oklch(0.12 0.005 260);
 
-  /* The single accent — oxidized copper. Interactive elements ONLY. */
-  --color-accent: oklch(0.62 0.14 45);
-  --color-accent-hover: oklch(0.67 0.15 45);
+  /* Typography */
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
 
-  /* Material properties */
-  --color-material-shadow: oklch(0.15 0.015 260 / 0.12);
-  --color-material-highlight: oklch(0.95 0.005 70 / 0.6);
-  --color-noise-opacity: 0.025;
+  /* Spacing */
+  --space-unit: 0.5rem;
 
   /* Light temperature — overridden by time-of-day system */
   --color-light-warm: oklch(0.97 0.01 85);
@@ -79,9 +76,14 @@ body {
   font-family: var(--font-body);
   font-weight: 400;
   line-height: 1.65;
-  color: var(--color-text-primary);
-  background-color: var(--color-surface-primary);
+  color: var(--color-void-text);
+  background-color: var(--color-titanium-matte); /* Start in dark space */
   overflow-x: hidden;
+}
+
+/* Global state for the dimensional collapse */
+:root {
+  --z-collapse-progress: 0;
 }
 
 /* ─── Selection ─── */
@@ -145,3 +147,4 @@ body {
   outline: 2px solid var(--color-accent);
   outline-offset: 4px;
 }
+

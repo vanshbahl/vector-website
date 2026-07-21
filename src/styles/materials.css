@@ -1,0 +1,34 @@
+/* ─── Strict Physical Hierarchy Materials ─── */
+
+/* 
+ * The Architectural Silhouettes
+ * Ambient light only.
+ */
+.material-silhouette-face {
+  background-color: transparent;
+}
+
+/* 
+ * The Polished Concrete Floor
+ * No cosmetic gradients. Just the physical ambient flat color.
+ */
+.material-polished-floor {
+  background-color: #050505; 
+}
+
+/* 
+ * The Ceiling
+ * Flat shaded based on directional light math.
+ * Handled via inline styles in React based on the light vector.
+ */
+.material-museum-ceiling {
+  background-color: #4c4c4c;
+}
+
+/* 
+ * The Destination (The Singular Light Source)
+ * Pure emissive light. No cosmetic glows.
+ */
+.material-bright-source {
+  background-color: var(--color-void-bright);
+}
